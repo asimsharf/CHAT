@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Need help? – Send your inquiry</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- In Angular: use styles.scss (compile to styles.css) or split into component SCSS files -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ========== COMPONENT: Chat Frame (main container) ========== -->
+  <main class="chat-frame">
+
+    <!-- ========== COMPONENT: Chat Header ========== -->
+    <header class="chat-header">
+      <h1 class="chat-title">Need help?</h1>
+      <div class="chat-greeting">
+        <p class="greeting-text">Hello Mohammed!</p>
+        <p class="greeting-subtext">Send your inquiry</p>
+      </div>
+    </header>
+
+    <!-- ========== COMPONENT: Chat Messages (list container) ========== -->
+    <section class="chat-messages" aria-label="Conversation">
+
+      <!-- ---------- COMPONENT: Message Row (Bot) – Quick replies ---------- -->
+      <article class="message-row message-row--bot">
+        <div class="avatar avatar--bot" aria-hidden="true">
+          <img src="bot-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+        <div class="bubble bubble--bot">
+          <p class="bubble-text">Welcome, Mohammed, Would you like to view your contact details?</p>
+          <div class="quick-replies">
+            <button type="button" class="quick-reply">Yes, I would like that.</button>
+            <button type="button" class="quick-reply">No, I don't want to right now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (User) – Text only ---------- -->
+      <article class="message-row message-row--user">
+        <div class="bubble bubble--user">
+          <p class="bubble-text">Yes, I would like that.</p>
+        </div>
+        <div class="avatar avatar--user" aria-hidden="true">
+          <img src="user-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (Bot) – Contact details card ---------- -->
+      <article class="message-row message-row--bot">
+        <div class="avatar avatar--bot" aria-hidden="true">
+          <img src="bot-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+        <div class="bubble bubble--bot">
+          <p class="bubble-title">Current contact details</p>
+          <div class="contact-card">
+            <div class="contact-field">
+              <span class="contact-label">ID number</span>
+              <span class="contact-value">1034865603</span>
+            </div>
+            <div class="contact-field">
+              <span class="contact-label">Full name</span>
+              <span class="contact-value">Mahmoud Mahmoud Mahmoud Al-Ful</span>
+            </div>
+            <div class="contact-field">
+              <span class="contact-label">Mobile phone number</span>
+              <span class="contact-value">+96605xxxxxx</span>
+            </div>
+            <div class="contact-field">
+              <span class="contact-label">Email address</span>
+              <span class="contact-value">Sample@sample.com</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (Bot) – Quick replies ---------- -->
+      <article class="message-row message-row--bot">
+        <div class="avatar avatar--bot" aria-hidden="true">
+          <img src="bot-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+        <div class="bubble bubble--bot">
+          <p class="bubble-text">Are your details correct?</p>
+          <div class="quick-replies">
+            <button type="button" class="quick-reply">Yes, they are correct and I wish to proceed.</button>
+            <button type="button" class="quick-reply">No, I want to make changes.</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (User) – Text only ---------- -->
+      <article class="message-row message-row--user">
+        <div class="bubble bubble--user">
+          <p class="bubble-text">Yes, they are correct and I wish to proceed.</p>
+        </div>
+        <div class="avatar avatar--user" aria-hidden="true">
+          <img src="user-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (Bot) – Stacked quick replies ---------- -->
+      <article class="message-row message-row--bot">
+        <div class="avatar avatar--bot" aria-hidden="true">
+          <img src="bot-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+        <div class="bubble bubble--bot">
+          <p class="bubble-text">We are sorry to hear that. Can you specify the category of your inquiry?</p>
+          <div class="quick-replies quick-replies--stacked">
+            <button type="button" class="quick-reply">Transaction</button>
+            <button type="button" class="quick-reply">Pension and insurance benefits</button>
+            <button type="button" class="quick-reply">Occupational hazards and medical board</button>
+            <button type="button" class="quick-reply">Registration and subscriptions individual data</button>
+            <button type="button" class="quick-reply">Individual data</button>
+            <button type="button" class="quick-reply">Protection extension system</button>
+            <button type="button" class="quick-reply">Unified insurance law</button>
+            <button type="button" class="quick-reply">Voluntary savings programme</button>
+            <button type="button" class="quick-reply">Data subject rights</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (Bot) – Card + Action button (Invalid email) ---------- -->
+      <article class="message-row message-row--bot">
+        <div class="avatar avatar--bot" aria-hidden="true">
+          <img src="bot-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+        <div class="bubble bubble--bot bubble--card">
+          <p class="bubble-text">
+            The emails you have entered is not correct please write a vaild email.
+          </p>
+          <button type="button" class="action-button">
+            <span class="action-button__icon" aria-hidden="true"></span>
+            Try again
+          </button>
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (Bot) – Eligibility criteria card ---------- -->
+      <article class="message-row message-row--bot">
+        <div class="avatar avatar--bot" aria-hidden="true">
+          <img src="bot-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+        <div class="bubble bubble--bot bubble--card">
+          <p class="bubble-title">Eligibility criteria for unemployment (SANED)</p>
+          <p class="bubble-subtitle bubble-subtitle--success">
+            You meet all 11 qualifying criteria for SANED
+          </p>
+          <div class="criteria-card">
+            <div class="criteria-item">
+              <span class="criteria-icon criteria-icon--ok" aria-hidden="true"></span>
+              <span>The contributor must be under 60 years old.</span>
+            </div>
+            <div class="criteria-item">
+              <span class="criteria-icon criteria-icon--ok" aria-hidden="true"></span>
+              <span>The contributor must have a qualifying reason for exclusion from SANED.</span>
+            </div>
+            <div class="criteria-item">
+              <span class="criteria-icon criteria-icon--ok" aria-hidden="true"></span>
+              <span>The contributor must not have an active pension.</span>
+            </div>
+            <div class="criteria-item">
+              <span class="criteria-icon criteria-icon--ok" aria-hidden="true"></span>
+              <span>The contributor must have eligible contribution months.</span>
+            </div>
+            <div class="criteria-item">
+              <span class="criteria-icon criteria-icon--ok" aria-hidden="true"></span>
+              <span>The contributor must be able to work.</span>
+            </div>
+            <div class="criteria-item">
+              <span class="criteria-icon criteria-icon--ok" aria-hidden="true"></span>
+              <span>The contributor must not own a business.</span>
+            </div>
+            <button type="button" class="primary-cta">Apply for Saned</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- COMPONENT: Message Row (User) – Upload attachment bubble ---------- -->
+      <article class="message-row message-row--user">
+        <div class="bubble bubble--user bubble--upload">
+          <div class="upload-card">
+            <div class="upload-top">
+              <img class="upload-fileicon" src="file.svg" alt="" aria-hidden="true" />
+              <div class="upload-meta">
+                <div class="upload-name">Papers.pdf</div>
+                <div class="upload-size">200 KB</div>
+              </div>
+              <button type="button" class="upload-remove" aria-label="Remove">
+                <img src="remove.svg" alt="" aria-hidden="true" />
+              </button>
+            </div>
+            <div class="upload-bottom">
+              <div class="upload-bar">
+                <div class="upload-bar__fill" style="width: 100%"></div>
+              </div>
+              <div class="upload-percent">100%</div>
+            </div>
+          </div>
+        </div>
+        <div class="avatar avatar--user" aria-hidden="true">
+          <img src="user-chat.svg" alt="" aria-hidden="true" class="avatar-img">
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== COMPONENT: Composer (input bar – upload variant) ========== -->
+    <footer class="composer composer--upload" aria-label="Message composer">
+      <input
+        type="text"
+        class="composer__input composer__input--wide"
+        value="upload the documents"
+        aria-label="Type your message"
+        autocomplete="off"
+      />
+      <button type="button" class="composer__skip">Skip</button>
+      <button type="button" class="composer__send" aria-label="Upload">
+        <img src="send.svg" alt="" aria-hidden="true">
+      </button>
+    </footer>
+  </main>
+</body>
+</html>

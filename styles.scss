@@ -1,0 +1,733 @@
+// =============================================================================
+// DESIGN TOKENS (shared variables – use in Angular as global or import in components)
+// =============================================================================
+:root {
+  --color-white: #FFFFFF;
+  --color-page-bg: #E5E7EB;
+  --color-bot-bg: #F3F4F5;
+  --color-user-bg: #BFEFBF;
+  --color-primary: #00004E;
+  --color-text: #00122D;
+  --color-secondary: #334157;
+  --color-muted: #808896;
+  --color-accent: #00BF00;
+  --color-border: #E5E7EB;
+  --color-border-light: #F3F4F5;
+
+  --font-main: "IBM Plex Sans Arabic", "Ping AR + LT", system-ui, sans-serif;
+  --text-xl: 20px;
+  --text-l: 18px;
+  --text-m: 16px;
+  --text-s: 14px;
+  --text-xs: 12px;
+  --line-xl: 28px;
+  --line-l: 26px;
+  --line-m: 24px;
+  --line-s: 22px;
+  --line-xs: 18px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-11: 11px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-43: 43px;
+
+  --avatar-size: 48px;
+  --avatar-icon-size: 24px;
+  --chat-max-width: 971px;
+  --bubble-max-width: 500px;
+}
+
+// =============================================================================
+// RESET
+// =============================================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// =============================================================================
+// LAYOUT – Page & body
+// =============================================================================
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-24);
+  background: var(--color-page-bg);
+  font-family: var(--font-main);
+  color: var(--color-text);
+}
+
+// =============================================================================
+// COMPONENT: Chat Frame (main container)
+// =============================================================================
+.chat-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--chat-max-width);
+  padding: var(--space-24) var(--space-32);
+  gap: var(--space-43);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+// =============================================================================
+// COMPONENT: Chat Header
+// =============================================================================
+.chat-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-11);
+  width: 100%;
+
+  .chat-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: var(--text-xl);
+    line-height: var(--line-xl);
+    color: var(--color-primary);
+    text-align: left;
+  }
+
+  .chat-greeting {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .greeting-text {
+    margin: 0;
+    font-weight: 700;
+    font-size: var(--text-xl);
+    line-height: var(--line-xl);
+    color: var(--color-primary);
+    text-align: left;
+  }
+
+  .greeting-subtext {
+    margin: 0;
+    font-weight: 500;
+    font-size: var(--text-m);
+    line-height: var(--line-m);
+    color: var(--color-secondary);
+    text-align: left;
+  }
+}
+
+// =============================================================================
+// COMPONENT: Chat Messages (list container)
+// =============================================================================
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+// =============================================================================
+// COMPONENT: Message Row (bot / user)
+// =============================================================================
+.message-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-8);
+  width: 100%;
+
+  &--bot {
+    justify-content: flex-start;
+  }
+
+  &--user {
+    justify-content: flex-end;
+  }
+}
+
+// =============================================================================
+// COMPONENT: Avatar (bot / user)
+// =============================================================================
+.avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  min-width: var(--avatar-size);
+  min-height: var(--avatar-size);
+  border-radius: var(--radius-full);
+
+  &--bot {
+    background: var(--color-bot-bg);
+  }
+
+  &--user {
+    background: var(--color-user-bg);
+  }
+}
+
+.avatar-img {
+  width: var(--avatar-icon-size);
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+// =============================================================================
+// COMPONENT: Bubble (base + bot/user variants + text/title)
+// =============================================================================
+.bubble {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-16);
+  gap: var(--space-10);
+  max-width: var(--bubble-max-width);
+
+  &--bot {
+    background: var(--color-bot-bg);
+    border-top-left-radius: var(--radius-xl);
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: var(--radius-xl);
+    border-bottom-right-radius: var(--radius-xl);
+  }
+
+  &--user {
+    background: var(--color-user-bg);
+    border-top-left-radius: 4px;
+    border-top-right-radius: var(--radius-xl);
+    border-bottom-left-radius: var(--radius-xl);
+    border-bottom-right-radius: var(--radius-xl);
+
+    .bubble-text {
+      text-align: right;
+    }
+  }
+}
+
+.bubble-text,
+.bubble-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-l);
+  line-height: var(--line-l);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.bubble-title {
+  align-self: stretch;
+}
+
+// =============================================================================
+// COMPONENT: Bubble – Card variant (rounded card style)
+// =============================================================================
+.bubble--card {
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.bubble-subtitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: var(--text-s);
+  line-height: var(--line-s);
+
+  &--success {
+    color: var(--color-accent);
+  }
+}
+
+// =============================================================================
+// COMPONENT: Action button (e.g. "Try again" inside bot bubble)
+// =============================================================================
+.action-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: var(--text-m);
+  padding: 14px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-main);
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    position: relative;
+
+    &::before {
+      content: "↻";
+      display: block;
+      font-weight: 900;
+      color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// =============================================================================
+// COMPONENT: Eligibility criteria card (list + primary CTA)
+// =============================================================================
+.criteria-card {
+  width: 100%;
+  background: var(--color-white);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.criteria-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef0f3;
+  font-weight: 600;
+  color: var(--color-secondary);
+  font-family: var(--font-main);
+  font-size: var(--text-s);
+  line-height: var(--line-s);
+
+  &:last-of-type {
+    border-bottom: 0;
+  }
+}
+
+.criteria-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+  position: relative;
+  border: 2px solid var(--color-accent);
+
+  &--ok::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border-right: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+    transform: rotate(40deg);
+  }
+}
+
+.primary-cta {
+  width: calc(100% - 32px);
+  margin: 16px;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 800;
+  font-size: var(--text-m);
+  cursor: pointer;
+  font-family: var(--font-main);
+}
+
+// =============================================================================
+// COMPONENT: Quick replies (buttons inside bot bubble)
+// =============================================================================
+.quick-replies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  width: 100%;
+
+  &--stacked .quick-reply {
+    width: 100%;
+  }
+}
+
+.quick-reply {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: var(--space-16);
+  background: var(--color-white);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: var(--text-l);
+  line-height: var(--line-l);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+
+  &:hover {
+    background: #FAFAFA;
+    border-color: var(--color-border);
+  }
+}
+
+// =============================================================================
+// COMPONENT: Contact card (2x2 grid inside bot bubble)
+// =============================================================================
+.contact-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-16);
+  gap: 4px;
+  border-right: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+
+  &:nth-child(odd) {
+    border-left: none;
+  }
+
+  &:nth-child(1),
+  &:nth-child(2) {
+    border-top: none;
+  }
+
+  &:nth-child(2),
+  &:nth-child(4) {
+    border-right: none;
+  }
+
+  &:nth-child(3),
+  &:nth-child(4) {
+    border-bottom: none;
+  }
+
+  &:nth-child(1) {
+    border-top-left-radius: var(--radius-md);
+  }
+
+  &:nth-child(2) {
+    border-top-right-radius: var(--radius-md);
+  }
+
+  &:nth-child(3) {
+    border-bottom-left-radius: var(--radius-md);
+  }
+
+  &:nth-child(4) {
+    border-bottom-right-radius: var(--radius-md);
+  }
+}
+
+.contact-label {
+  font-weight: 400;
+  font-size: var(--text-xs);
+  line-height: var(--line-xs);
+  color: var(--color-muted);
+  text-align: left;
+}
+
+.contact-value {
+  font-weight: 500;
+  font-size: var(--text-m);
+  line-height: var(--line-m);
+  color: var(--color-text);
+  text-align: left;
+}
+
+// =============================================================================
+// COMPONENT: Upload bubble (user) – green outer + ONE white card inside
+// =============================================================================
+.bubble--upload {
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.upload-card {
+  background: #ffffff;
+  border: 1px solid #d6dbe3;
+  border-radius: 10px;
+  padding: 12px;
+  width: 340px;
+  max-width: 100%;
+}
+
+.upload-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.upload-fileicon {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.upload-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-name {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 14px;
+  line-height: 1.2;
+  font-family: var(--font-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-size {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a93a3;
+  margin-top: 4px;
+  font-family: var(--font-main);
+}
+
+.upload-remove {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+
+  img {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+}
+
+.upload-bottom {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-bar {
+  flex: 1;
+  height: 6px;
+  background: #e9edf3;
+  border-radius: 999px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.upload-bar__fill {
+  height: 100%;
+  background: #17b300;
+  border-radius: 999px;
+}
+
+.upload-percent {
+  font-weight: 800;
+  font-size: 12px;
+  color: #0f172a;
+  white-space: nowrap;
+  font-family: var(--font-main);
+}
+
+// =============================================================================
+// COMPONENT: Composer (bottom input bar)
+// =============================================================================
+.composer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-white);
+  border-radius: var(--radius-full);
+  padding: 16px 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef0f3;
+
+  &__send {
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--color-accent);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+
+    &:hover {
+      opacity: 0.92;
+    }
+
+    img {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+  }
+
+  &__input {
+    width: 120px;
+    background: #f3f4f6;
+    border: 0;
+    outline: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: var(--font-main);
+    font-size: var(--text-s);
+    font-weight: 600;
+    color: var(--color-secondary);
+
+    &::placeholder {
+      color: #7b8494;
+    }
+  }
+
+  &__hint {
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--color-primary);
+    white-space: nowrap;
+    font-family: var(--font-main);
+    font-size: var(--text-s);
+    line-height: var(--line-s);
+  }
+
+  // Upload variant
+  &--upload {
+    padding: 14px 16px;
+    gap: 10px;
+
+    .composer__send {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+.composer__input--wide {
+  flex: 1 1 auto;
+  width: auto;
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 999px;
+  padding: 14px 16px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: var(--font-main);
+  font-size: var(--text-s);
+}
+
+.composer__skip {
+  border: 0;
+  background: #eef0f3;
+  color: var(--color-primary);
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: var(--text-s);
+}
+
+// =============================================================================
+// RESPONSIVE
+// =============================================================================
+@media (max-width: 640px) {
+  body {
+    padding: var(--space-16);
+  }
+
+  .chat-frame {
+    padding: var(--space-24) var(--space-16);
+    gap: var(--space-24);
+  }
+
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-field {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-light);
+
+    &:nth-child(1),
+    &:nth-child(2),
+    &:nth-child(3),
+    &:nth-child(4) {
+      border-radius: 0;
+      border-top: none;
+      border-right: none;
+    }
+
+    &:first-child {
+      border-top-left-radius: var(--radius-md);
+      border-top-right-radius: var(--radius-md);
+    }
+
+    &:last-child {
+      border-bottom: none;
+      border-bottom-left-radius: var(--radius-md);
+      border-bottom-right-radius: var(--radius-md);
+    }
+  }
+
+  .bubble {
+    max-width: 100%;
+  }
+
+  .upload-card {
+    width: 280px;
+  }
+}
+
+@media (max-width: 420px) {
+  .composer {
+    flex-wrap: wrap;
+  }
+
+  .composer__hint {
+    width: 100%;
+    margin-left: 0;
+    text-align: right;
+  }
+}
